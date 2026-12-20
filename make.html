@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Make a SonarSync setup link</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { margin: 0; font: 17px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 34rem; margin: 0 auto; padding: 1.5rem 1.1rem 3rem; }
+  h1 { font-size: 1.6rem; margin: .5rem 0; }
+  label { display: block; margin: 1rem 0 .25rem; font-weight: 600; }
+  input, textarea { width: 100%; font: inherit; padding: .65rem .7rem; border: 1px solid #8a96a3; border-radius: 10px;
+    background: transparent; color: inherit; box-sizing: border-box; }
+  textarea { height: 7rem; word-break: break-all; }
+  button { font: inherit; font-weight: 700; padding: .8rem 1.1rem; border-radius: 10px; border: 0;
+    background: #0b6bcb; color: #fff; margin: 1rem .5rem 0 0; }
+  button:disabled { opacity: .45; }
+  .small { font-size: .9rem; opacity: .75; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Make a setup link</h1>
+  <p>Type the TV provider login for the person you're setting up. The link you get installs SonarSync and fills that login in for them, so they type nothing.</p>
+  <p class="small">Nothing here is sent anywhere. The link is built on this device, and the login sits in the part after "#", which browsers keep to themselves. Anyone who has the link has the login, so send it only to the person it's for.</p>
+
+  <label for="a">Address</label>
+  <input id="a" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="http://provider.example:8080">
+  <label for="u">Username</label>
+  <input id="u" autocomplete="off" autocapitalize="none" spellcheck="false">
+  <label for="p">Password</label>
+  <input id="p" type="password" autocomplete="off">
+
+  <label for="link">Their link</label>
+  <textarea id="link" readonly placeholder="Fill in all three fields"></textarea>
+  <button id="copy" disabled>Copy Link</button>
+  <button id="share" disabled hidden>Share…</button>
+  <p class="small" id="said"></p>
+</main>
+<script>
+  var fields = ['a', 'u', 'p'].map(function (id) { return document.getElementById(id); });
+  var link = document.getElementById('link'), copy = document.getElementById('copy'), share = document.getElementById('share');
+  var said = document.getElementById('said');
+  if (navigator.share) share.hidden = false;
+
+  function build() {
+    var values = fields.map(function (f) { return f.value.trim(); });
+    var ready = values.every(function (v) { return v.length > 0; });
+    copy.disabled = share.disabled = !ready;
+    said.textContent = '';
+    if (!ready) { link.value = ''; return; }
+    var bytes = new TextEncoder().encode(JSON.stringify({ a: values[0], u: values[1], p: values[2] }));
+    var text = '';
+    bytes.forEach(function (b) { text += String.fromCharCode(b); });
+    var data = btoa(text).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    link.value = location.href.replace(/[^/]*$/, '').replace(/[?#].*$/, '') + '#' + data;
+  }
+  fields.forEach(function (f) { f.addEventListener('input', build); });
+  copy.addEventListener('click', function () {
+    navigator.clipboard.writeText(link.value).then(function () { said.textContent = 'Copied.'; }, function () {
+      link.select(); said.textContent = 'Select the link above and copy it.';
+    });
+  });
+  share.addEventListener('click', function () {
+    navigator.share({ title: 'Install SonarSync', url: link.value }).catch(function () {});
+  });
+</script>
+</body>
+</html>

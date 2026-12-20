@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Install SonarSync</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --ink: #16202b; --soft: #55626f; --page: #f4f6f8; --card: #ffffff; --line: #dde3e9;
+    --go: #0b6bcb; --go-ink: #ffffff; --note: #fff6dd; --note-ink: #5c4400;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --ink: #e8edf2; --soft: #9fadba; --page: #10161c; --card: #1a232c; --line: #2c3945;
+      --go: #4da3ff; --go-ink: #06121f; --note: #3a3115; --note-ink: #f3dc9a; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--page); color: var(--ink);
+    font: 17px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 34rem; margin: 0 auto; padding: 1.5rem 1.1rem 3rem; }
+  h1 { font-size: 1.9rem; line-height: 1.15; margin: .5rem 0 .4rem; letter-spacing: -.01em; }
+  .lede { color: var(--soft); margin: 0 0 1.4rem; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+    padding: 1.1rem 1.1rem 1.2rem; margin: 0 0 1rem; }
+  .step { display: flex; align-items: center; gap: .7rem; margin: 0 0 .6rem; }
+  .num { flex: none; width: 2rem; height: 2rem; border-radius: 50%; background: var(--go); color: var(--go-ink);
+    display: grid; place-items: center; font-weight: 700; }
+  h2 { font-size: 1.2rem; margin: 0; }
+  p { margin: .5rem 0; }
+  ol { margin: .5rem 0 0; padding-left: 1.25rem; }
+  li { margin: .35rem 0; }
+  .button { display: block; text-align: center; text-decoration: none; background: var(--go); color: var(--go-ink);
+    font-weight: 700; font-size: 1.1rem; padding: .95rem 1rem; border-radius: 12px; margin: .8rem 0 .6rem; }
+  .button:active { opacity: .8; }
+  .small { font-size: .9rem; color: var(--soft); }
+  .note { background: var(--note); color: var(--note-ink); border-radius: 12px; padding: .8rem 1rem; margin: 0 0 1rem; }
+  [hidden] { display: none; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Install SonarSync</h1>
+  <p class="lede">Tap a game or channel on your phone, and it starts on your TV box. Three steps, about ten minutes. <a id="guide" href="guide.html">See every screen in the guide</a>.</p>
+
+  <p class="note" id="notAndroid" hidden>This page is for an Android phone. Open the same link there.</p>
+  <p class="note">Do this at home, with your phone on your home Wi-Fi and the TV on.</p>
+
+  <section class="card">
+    <div class="step"><span class="num">1</span><h2>Download the app</h2></div>
+    <a class="button" id="download" href="SonarSync.apk" download>Download SonarSync</a>
+    <p class="small">If your phone warns that the file might be harmful, tap <b>Download anyway</b>. It says that about any app from outside the Play Store.</p>
+    <p class="small" id="version"></p>
+  </section>
+
+  <section class="card">
+    <div class="step"><span class="num">2</span><h2>Install it</h2></div>
+    <ol>
+      <li>When the download finishes, tap <b>Open</b>. It only shows for a few seconds. Missed it? Tap <b>&#8942;</b> at the top right of Chrome, then <b>Downloads</b>, then <b>SonarSync</b>.</li>
+      <li>The first time, your phone says it isn't allowed to install unknown apps from this source. Tap <b>Settings</b>, turn on <b>Allow from this source</b>, then go back. If the install question doesn't come back by itself, open the download again.</li>
+      <li>Tap <b>Install</b>.</li>
+      <li>If Play Protect says "App scan recommended", tap <b>Scan app</b>. After a few seconds it says the app looks safe. Tap <b>Install</b>.</li>
+      <li>When it says "App installed", tap <b>Done</b> and come back to this page.</li>
+    </ol>
+  </section>
+
+  <section class="card">
+    <div class="step"><span class="num">3</span><h2>Finish setup</h2></div>
+    <a class="button" id="finish" href="sonarsync://setup">Finish Setup</a>
+    <p class="small" id="carries" hidden>This link fills in your TV login for you.</p>
+    <p class="small">The app opens and walks you through connecting your TV box. Nothing happens when you tap? Then the app isn't installed yet, so do steps 1 and 2 first.</p>
+  </section>
+
+  <p class="small">Already have SonarSync and want the newest version? Do steps 1 and 2 again. If Chrome asks "Download file again?", tap <b>Download</b>. Your setup is kept.</p>
+</main>
+<script>
+  // The part of the link after "#" never leaves the phone. It's handed to the app by the button.
+  var data = location.hash.slice(1);
+  if (/^[A-Za-z0-9_=-]{8,8000}$/.test(data)) {
+    document.getElementById('finish').href = 'sonarsync://setup?d=' + data;
+    document.getElementById('carries').hidden = false;
+    document.getElementById('guide').href = 'guide.html#from=' + data;   // So the guide's way back keeps the login.
+  }
+  if (!/Android/i.test(navigator.userAgent)) document.getElementById('notAndroid').hidden = false;
+  fetch('version.json', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (v) {
+    if (!v || !v.versionName) return;
+    document.getElementById('version').textContent = 'Version ' + v.versionName + (v.size ? ' · ' + v.size : '') + (v.date ? ' · updated ' + v.date : '');
+  }).catch(function () {});
+</script>
+</body>
+</html>

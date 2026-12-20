@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>SonarSync guide</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --ink: #16202b; --soft: #55626f; --page: #f4f6f8; --card: #ffffff; --line: #dde3e9;
+    --go: #0b6bcb; --go-ink: #ffffff; --note: #fff6dd; --note-ink: #5c4400;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --ink: #e8edf2; --soft: #9fadba; --page: #10161c; --card: #1a232c; --line: #2c3945;
+      --go: #4da3ff; --go-ink: #06121f; --note: #3a3115; --note-ink: #f3dc9a; }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--page); color: var(--ink);
+    font: 17px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 60rem; margin: 0 auto; padding: 1.5rem 1.1rem 4rem; }
+  h1 { font-size: 2rem; line-height: 1.15; margin: .5rem 0 .4rem; letter-spacing: -.01em; }
+  .lede { color: var(--soft); margin: 0 0 1.2rem; max-width: 40rem; }
+  nav { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0 0 1.6rem; }
+  nav a { text-decoration: none; color: var(--ink); background: var(--card); border: 1px solid var(--line);
+    border-radius: 999px; padding: .35rem .85rem; font-size: .95rem; }
+  nav a.primary { background: var(--go); color: var(--go-ink); border-color: var(--go); font-weight: 700; }
+  section { background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+    padding: 1.2rem 1.2rem 1.4rem; margin: 0 0 1.2rem; scroll-margin-top: 1rem; }
+  h2 { font-size: 1.4rem; margin: 0 0 .3rem; }
+  section > p { max-width: 42rem; margin: .5rem 0; }
+  .steps { display: grid; grid-template-columns: repeat(auto-fill, minmax(13.5rem, 1fr)); gap: 1.2rem 1rem; margin: 1rem 0 0;
+    padding: 0; list-style: none; counter-reset: step; }
+  .steps li { counter-increment: step; }
+  .steps img { display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--line);
+    background: var(--page); }
+  .steps p { margin: .55rem 0 0; font-size: .95rem; }
+  .steps p::before { content: counter(step); display: inline-grid; place-items: center; width: 1.5rem; height: 1.5rem;
+    margin-right: .45rem; border-radius: 50%; background: var(--go); color: var(--go-ink); font-size: .8rem; font-weight: 700; }
+  .plain p::before { content: none; }
+  .note { background: var(--note); color: var(--note-ink); border-radius: 12px; padding: .8rem 1rem; margin: 1rem 0 0; max-width: 42rem; }
+  dl { margin: .8rem 0 0; max-width: 42rem; }
+  dt { font-weight: 700; margin-top: .9rem; }
+  dd { margin: .2rem 0 0; }
+  .small { font-size: .9rem; color: var(--soft); }
+</style>
+</head>
+<body>
+<main>
+  <h1>SonarSync guide</h1>
+  <p class="lede">Tap a game or channel on your Android phone, and it starts on your TV box. This page shows the install, the one-time setup, and what the app does.</p>
+  <nav>
+    <a class="primary" href="./" data-install>Install page</a>
+    <a href="#install">Install</a>
+    <a href="#setup">Set up</a>
+    <a href="#games">Watch a game</a>
+    <a href="#livetv">Live TV</a>
+    <a href="#settings">Settings and sharing</a>
+    <a href="#help">If something goes wrong</a>
+  </nav>
+
+  <section id="install">
+    <h2>Install the app</h2>
+    <p>Open the link you were sent on your Android phone, at home on your Wi-Fi. Android asks a few questions because the app doesn't come from the Play Store. These are the screens you'll see.</p>
+    <ol class="steps">
+      <li><img src="shots/install-page.png" alt="The install page with a Download SonarSync button" loading="lazy"><p>Tap <b>Download SonarSync</b>.</p></li>
+      <li><img src="shots/install-harmful.png" alt="Chrome asking whether to download the file anyway" loading="lazy"><p>Chrome warns about any app from outside the Play Store. Tap <b>Download anyway</b>.</p></li>
+      <li><img src="shots/install-downloads.png" alt="Chrome's Downloads list showing SonarSync" loading="lazy"><p>Tap <b>Open</b> when it appears. If you miss it, tap <b>&#8942;</b> in Chrome, then <b>Downloads</b>, then <b>SonarSync</b>.</p></li>
+      <li><img src="shots/install-permission.png" alt="Android saying Chrome isn't allowed to install unknown apps" loading="lazy"><p>The first time, tap <b>Settings</b>.</p></li>
+      <li><img src="shots/install-allow.png" alt="The Allow from this source switch" loading="lazy"><p>Turn on <b>Allow from this source</b>.</p></li>
+      <li><img src="shots/install-confirm.png" alt="Android asking Install this app?" loading="lazy"><p>Tap <b>Install</b>. If Play Protect recommends a scan, tap <b>Scan app</b>, wait a few seconds, then tap <b>Install</b>.</p></li>
+      <li><img src="shots/install-done.png" alt="App installed, with Done and Open buttons" loading="lazy"><p>Tap <b>Done</b> and go back to the install page.</p></li>
+      <li><img src="shots/install-finish.png" alt="The Finish Setup button on the install page" loading="lazy"><p>Tap <b>Finish Setup</b>. The app opens with your TV login already filled in.</p></li>
+    </ol>
+  </section>
+
+  <section id="setup">
+    <h2>Set up, once</h2>
+    <p>The app walks you through connecting your TV box. Have the TV on and switched to the box, and keep its remote nearby. It takes about ten minutes.</p>
+    <ol class="steps">
+      <li><img src="shots/setup-intro.png" alt="The Before you start screen" loading="lazy"><p>Check the list, then tap <b>Find My TV Box</b>.</p></li>
+      <li><img src="shots/setup-find.png" alt="A TV box found on Wi-Fi, ready to connect" loading="lazy"><p>The app finds your TV box on Wi-Fi. Tap it.</p></li>
+      <li><img src="shots/setup-connecting.png" alt="The app asking you to look at your TV" loading="lazy"><p>On the TV, tick <b>Always allow from this computer</b> and choose <b>Allow</b>.</p></li>
+      <li><img src="shots/setup-provider.png" alt="The TV provider login, already filled in" loading="lazy"><p>Your link filled in the TV login. Tap <b>Save and Test</b>.</p></li>
+      <li><img src="shots/setup-learn.png" alt="The Channel numbers step with a Start button" loading="lazy"><p>Tap <b>Start</b>. The TV changes channel about 60 times over five minutes while the app learns its channel numbers.</p></li>
+      <li><img src="shots/setup-done.png" alt="The All set screen" loading="lazy"><p>That's it. Tap <b>Go to Live TV</b>.</p></li>
+    </ol>
+    <p class="note">If the app says it found your TV box but USB debugging is off, it shows the steps to turn it on with the TV's remote. Then tap Search Again.</p>
+  </section>
+
+  <section id="games">
+    <h2>Watch a game</h2>
+    <p>NBA and NFL games for the whole season are listed with the channels showing them. Scores stay hidden unless you turn them on.</p>
+    <ol class="steps">
+      <li><img src="shots/live-home.png" alt="The Live TV screen with NBA Games and NFL Games at the top" loading="lazy"><p>Open <b>Live TV</b> and tap <b>NBA Games</b> or <b>NFL Games</b>.</p></li>
+      <li><img src="shots/nba-list.png" alt="The list of NBA games by day" loading="lazy"><p>Tap a game.</p></li>
+      <li><img src="shots/nba-game.png" alt="A game's page listing the channels showing it" loading="lazy"><p>Tap one of its channels. Every game has a channel for each team.</p></li>
+      <li><img src="shots/tune-starting.png" alt="A message saying the channel is starting on the TV" loading="lazy"><p>The app opens TiviMate on the TV if needed, and the game starts in a few seconds.</p></li>
+    </ol>
+    <ol class="steps plain">
+      <li><img src="shots/nba-menu.png" alt="The games list menu with Show Scores and a team filter" loading="lazy"><p>The gear menu has <b>Show Scores</b>, a filter for one team's games, and <b>Re-check All Games</b>.</p></li>
+      <li><img src="shots/nba-standings.png" alt="NBA standings" loading="lazy"><p><b>NBA Standings</b> at the top of the NBA list.</p></li>
+      <li><img src="shots/nfl-list.png" alt="The list of NFL games" loading="lazy"><p>NFL games work the same way.</p></li>
+    </ol>
+  </section>
+
+  <section id="livetv">
+    <h2>Live TV</h2>
+    <p>Everything your TV provider carries is here too, with what's on now.</p>
+    <ol class="steps plain">
+      <li><img src="shots/channels.png" alt="A group's channels with what's on now" loading="lazy"><p>Open a group under <b>All Channels</b> and tap a channel to start it on the TV.</p></li>
+      <li><img src="shots/search.png" alt="Search results for channels and programs" loading="lazy"><p>Search finds channels and programs by name.</p></li>
+      <li><img src="shots/favorites.png" alt="Favorite channels at the top of Live TV" loading="lazy"><p>Tap the star on a channel to keep it under <b>My Favorites</b>.</p></li>
+    </ol>
+    <p class="note">Leave TiviMate on its "All channels" group. That's the only place channel numbers work, and it's where TiviMate normally stays.</p>
+  </section>
+
+  <section id="settings">
+    <h2>Settings and sharing</h2>
+    <ol class="steps plain">
+      <li><img src="shots/settings-tvs.png" alt="The TVs section of Settings" loading="lazy"><p>Your TV box is listed under <b>TVs</b>, with buttons to learn its channel numbers again and to share a report.</p></li>
+      <li><img src="shots/share-setup.png" alt="The Share this setup question" loading="lazy"><p><b>Share This Setup</b> makes a link for someone else at home. Their phone gets the TV login and the channel numbers, so they only allow their phone on the TV.</p></li>
+    </ol>
+    <p>When a newer version is ready, a line appears at the bottom of the app with an <b>Update</b> button. It downloads the new version, and you install it the same way as the first time. Your setup is kept.</p>
+  </section>
+
+  <section id="help">
+    <h2>If something goes wrong</h2>
+    <dl>
+      <dt>The app can't find the TV box</dt>
+      <dd>Check the box is on and on the same Wi-Fi as your phone, not a guest network. Turn off any VPN on the phone. Then tap Search Again.</dd>
+      <dt>The TV never asks "Allow USB debugging?"</dt>
+      <dd>Press the Home button on the TV box's remote and look again.</dd>
+      <dt>The wrong channel starts</dt>
+      <dd>The app corrects its numbers from what the TV showed. Tap the channel again.</dd>
+      <dt>"The TV box is asleep"</dt>
+      <dd>Turn the TV on and switch it to the TV box's input, then tap again.</dd>
+      <dt>Channel numbers can't be matched</dt>
+      <dd>With the TV's remote, put TiviMate on its "All channels" group and play a channel full screen. Then try again.</dd>
+      <dt>Still stuck</dt>
+      <dd>In Settings, under TVs, tap <b>Share Report</b> and send it to whoever set this up for you. It lists what the app tried and what the TV showed, and never includes your login.</dd>
+      <dt>The install is refused on a Samsung phone</dt>
+      <dd>Samsung's Auto Blocker stops apps from outside its store. Turn it off in Settings, under Security and privacy, install, and turn it back on.</dd>
+    </dl>
+  </section>
+
+  <p class="small">The screenshots use made-up channels and a made-up TV login.</p>
+</main>
+<script>
+  // A personal install link's login rides along in the address, after "#from=", and never leaves the browser.
+  var from = /^#from=([A-Za-z0-9_=-]{8,8000})$/.exec(location.hash);
+  if (from) {
+    document.querySelectorAll("a[data-install]").forEach(function (a) { a.href = "./#" + from[1]; });
+    history.replaceState(null, "", location.pathname);
+  }
+</script>
+</body>
+</html>
